@@ -16,6 +16,8 @@ from att_unet import AttU_Net
 from r2_unet import R2U_Net
 from r2_att_unet import R2AttU_Net
 from transunet import TransUNet, TransUNet_Pretrained
+from cmunext import CMUNeXt
+from aau_net import AAU_Net
 
 
 MODEL_REGISTRY = {
@@ -25,6 +27,8 @@ MODEL_REGISTRY = {
     'R2AttU_Net': R2AttU_Net,
     'TransUNet': TransUNet,
     'TransUNet_Pretrained': TransUNet_Pretrained,
+    'CMUNeXt': CMUNeXt,
+    'AAU_Net': AAU_Net,
 }
 
 
@@ -45,7 +49,7 @@ def parse_args():
         '--arch', type=str, default='UNet', choices=list(MODEL_REGISTRY.keys()),
         help=(
             'αρχιτεκτονική μοντέλου: "UNet", "AttU_Net", "R2U_Net", "R2AttU_Net", '
-            '"TransUNet", "TransUNet_Pretrained" (default: UNet)'
+            '"TransUNet", "TransUNet_Pretrained", "CMUNeXt", "AAU_Net" (default: UNet)'
         )
     )
     parser.add_argument(
@@ -274,7 +278,7 @@ if __name__ == '__main__':
     arch_name = checkpoint.get('arch', None)
     if arch_name is None:
         base_ckpt = os.path.basename(ckpt_path)
-        for k in ('TransUNet_Pretrained', 'TransUNet', 'R2AttU_Net', 'AttU_Net', 'R2U_Net', 'UNet'):
+        for k in ('TransUNet_Pretrained', 'TransUNet', 'R2AttU_Net', 'AttU_Net', 'R2U_Net', 'CMUNeXt', 'AAU_Net', 'UNet'):
             if base_ckpt.startswith(k):
                 arch_name = k
                 break

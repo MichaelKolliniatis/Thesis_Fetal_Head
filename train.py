@@ -22,6 +22,8 @@ from att_unet import AttU_Net
 from r2_unet import R2U_Net
 from r2_att_unet import R2AttU_Net
 from transunet import TransUNet, TransUNet_Pretrained
+from cmunext import CMUNeXt
+from aau_net import AAU_Net
 from dataloader import get_dataloader
 from metric import iou, dice_coef, hausdorff_distance, average_surface_distance, compute_model_complexity
 from loss import CEDiceLoss
@@ -34,6 +36,8 @@ MODEL_REGISTRY = {
     'R2AttU_Net': R2AttU_Net,
     'TransUNet': TransUNet,
     'TransUNet_Pretrained': TransUNet_Pretrained,
+    'CMUNeXt': CMUNeXt,
+    'AAU_Net': AAU_Net,
 }
 
 CLASS_NAMES = ['Background', 'Brain', 'CSP', 'LV']
@@ -61,7 +65,8 @@ def parse_args():
         '--arch', type=str, default='UNet', choices=list(MODEL_REGISTRY.keys()),
         help=(
             'αρχιτεκτονική μοντέλου: "UNet", "AttU_Net", "R2U_Net", "R2AttU_Net", '
-            '"TransUNet" (από το μηδέν), "TransUNet_Pretrained" (με προ-εκπαιδευμένα βάρη) (default: UNet)'
+            '"TransUNet" (από το μηδέν), "TransUNet_Pretrained" (με προ-εκπαιδευμένα βάρη), '
+            '"CMUNeXt", "AAU_Net" (default: UNet)'
         )
     )
     parser.add_argument(
