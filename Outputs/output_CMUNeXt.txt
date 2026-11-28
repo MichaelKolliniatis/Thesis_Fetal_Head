@@ -1,0 +1,42 @@
+Συσκευή Εκτέλεσης: cuda (NVIDIA GeForce RTX 4080)
+Αρχιτεκτονική    : CMUNeXt
+Φάκελος Dataset  : /home/mkolliniatis/Dataset
+Φάκελος Splits   : /home/mkolliniatis/Dataset/splits
+Mode Εκτέλεσης   : test
+
+################################################################################
+ΤΕΛΙΚΗ ΑΞΙΟΛΟΓΗΣΗ [CMUNeXt] ΣΤΟ ΑΝΕΞΑΡΤΗΤΟ 20% TEST SET
+  Checkpoint : models/CMUNeXt_final_dev80.pt
+  Test CSV   : /home/mkolliniatis/Dataset/splits/test.csv
+################################################################################
+
+============================================================
+Χωρητικότητα & Πολυπλοκότητα Μοντέλου (CMUNeXt)
+  Συνολικές Παράμετροι (Total):      3,148,948 (3.15M)
+  Εκπαιδεύσιμες Παράμετροι:          3,148,948 (3.15M)
+  Μέγεθος Μοντέλου στη Μνήμη:        12.07 MB
+  Υπολογιστική Πολυπλοκότητα (256²): 14.43 GFLOPs
+============================================================
+
+
+Independent Test (20%) set: Average loss: 0.3167, Average IOU: 0.6795, Average Dice: 0.7964, Average HD: 79.79px, Average ASD: 72.11px
+  IoU ανά δομή  -> Brain: 0.9333 | CSP: 0.5568 | LV: 0.5485
+  Dice ανά δομή -> Brain: 0.9655 | CSP: 0.7153 | LV: 0.7084
+  HD ανά δομή   -> Brain: 24.37px | CSP: 108.31px | LV: 106.69px
+  ASD ανά δομή  -> Brain: 6.50px | CSP: 106.12px | LV: 103.70px
+
+
+----------------------------------------------------------------------
+ΤΕΛΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ ΑΝΕΞΑΡΤΗΤΟΥ TEST SET (20%) (CMUNeXt)
+----------------------------------------------------------------------
+Model Complexity (CMUNeXt) -> Params: 3.15M (Trainable: 3.15M) | Size: 12.07 MB | Complexity: 14.43 GFLOPs
+Best Average Dice Score (Epoch 36): 0.7964
+  Best Dice ανά δομή -> Brain: 0.9655 | CSP: 0.7153 | LV: 0.7084
+IoU (at Best Dice): 0.6795
+  IoU ανά δομή       -> Brain: 0.9333 | CSP: 0.5568 | LV: 0.5485
+Hausdorff Distance (at Best Dice): 79.79px
+  HD ανά δομή        -> Brain: 24.37px | CSP: 108.31px | LV: 106.69px
+Average Surface Distance (at Best Dice): 72.11px
+  ASD ανά δομή       -> Brain: 6.50px | CSP: 106.12px | LV: 103.70px
+----------------------------------------------------------------------
+

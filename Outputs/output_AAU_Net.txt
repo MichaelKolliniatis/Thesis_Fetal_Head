@@ -1,0 +1,42 @@
+Συσκευή Εκτέλεσης: cuda (NVIDIA GeForce RTX 4080)
+Αρχιτεκτονική    : AAU_Net
+Φάκελος Dataset  : /home/mkolliniatis/Dataset
+Φάκελος Splits   : /home/mkolliniatis/Dataset/splits
+Mode Εκτέλεσης   : test
+
+################################################################################
+ΤΕΛΙΚΗ ΑΞΙΟΛΟΓΗΣΗ [AAU_Net] ΣΤΟ ΑΝΕΞΑΡΤΗΤΟ 20% TEST SET
+  Checkpoint : models/AAU_Net_final_dev80.pt
+  Test CSV   : /home/mkolliniatis/Dataset/splits/test.csv
+################################################################################
+
+============================================================
+Χωρητικότητα & Πολυπλοκότητα Μοντέλου (AAU_Net)
+  Συνολικές Παράμετροι (Total):      56,283,574 (56.28M)
+  Εκπαιδεύσιμες Παράμετροι:          56,283,574 (56.28M)
+  Μέγεθος Μοντέλου στη Μνήμη:        214.87 MB
+  Υπολογιστική Πολυπλοκότητα (256²): 170.29 GFLOPs
+============================================================
+
+
+Independent Test (20%) set: Average loss: 0.3033, Average IOU: 0.6803, Average Dice: 0.7971, Average HD: 83.57px, Average ASD: 75.54px
+  IoU ανά δομή  -> Brain: 0.9323 | CSP: 0.5646 | LV: 0.5441
+  Dice ανά δομή -> Brain: 0.9650 | CSP: 0.7217 | LV: 0.7047
+  HD ανά δομή   -> Brain: 24.90px | CSP: 110.77px | LV: 115.05px
+  ASD ανά δομή  -> Brain: 6.56px | CSP: 108.62px | LV: 111.46px
+
+
+----------------------------------------------------------------------
+ΤΕΛΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ ΑΝΕΞΑΡΤΗΤΟΥ TEST SET (20%) (AAU_Net)
+----------------------------------------------------------------------
+Model Complexity (AAU_Net) -> Params: 56.28M (Trainable: 56.28M) | Size: 214.87 MB | Complexity: 170.29 GFLOPs
+Best Average Dice Score (Epoch 34): 0.7971
+  Best Dice ανά δομή -> Brain: 0.9650 | CSP: 0.7217 | LV: 0.7047
+IoU (at Best Dice): 0.6803
+  IoU ανά δομή       -> Brain: 0.9323 | CSP: 0.5646 | LV: 0.5441
+Hausdorff Distance (at Best Dice): 83.57px
+  HD ανά δομή        -> Brain: 24.90px | CSP: 110.77px | LV: 115.05px
+Average Surface Distance (at Best Dice): 75.54px
+  ASD ανά δομή       -> Brain: 6.56px | CSP: 108.62px | LV: 111.46px
+----------------------------------------------------------------------
+
